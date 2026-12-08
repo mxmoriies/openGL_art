@@ -1,0 +1,87 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "configure",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/scripts/bootstrap.ps1",
+        "-Preset",
+        "windows-relwithdebinfo"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "build: debug",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/scripts/build.ps1",
+        "-Preset",
+        "windows-debug"
+      ],
+      "problemMatcher": [
+        "$msCompile"
+      ]
+    },
+    {
+      "label": "build: release",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/scripts/build.ps1",
+        "-Preset",
+        "windows-release"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [
+        "$msCompile"
+      ]
+    },
+    {
+      "label": "run: animation_01",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/scripts/run.ps1",
+        "-Preset",
+        "windows-relwithdebinfo"
+      ],
+      "dependsOn": "build: debug",
+      "problemMatcher": []
+    },
+    {
+      "label": "export: animation_01 (1080p60)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/scripts/export.ps1",
+        "-Preset",
+        "windows-release",
+        "-App",
+        "animation_01"
+      ],
+      "dependsOn": "build: release",
+      "problemMatcher": []
+    }
+  ]
+}

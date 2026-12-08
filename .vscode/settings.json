@@ -1,0 +1,22 @@
+{
+  "cmake.generator": "Ninja",
+  "cmake.configureOnOpen": true,
+  "cmake.preferredGenerators": [
+    "Ninja"
+  ],
+  "cmake.configureSettings": {
+    "FETCHCONTENT_BASE_DIR": "${workspaceFolder}/build/_deps"
+  },
+  "clangd.arguments": [
+    "--compile-commands-dir=${workspaceFolder}/build/windows-relwithdebinfo",
+    "--header-insertion=never",
+    "--background-index"
+  ],
+  "files.associations": {
+    "*.vert": "glsl",
+    "*.frag": "glsl",
+    "*.glsl": "glsl"
+  },
+  "editor.formatOnSave": false,
+  "files.trimTrailingWhitespace": true
+}

@@ -1,0 +1,10 @@
+build/
+.vs/
+.vscode/ipch/
+compile_commands.json
+imgui.ini
+export/
+screenshots/
+*.mp4
+*.png
+!docs/**/*.png
